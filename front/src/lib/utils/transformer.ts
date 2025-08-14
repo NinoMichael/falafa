@@ -50,7 +50,7 @@ export const transformEstate = (item: any): Estate => {
         city: {
             id: item.city.id,
             name: item.city.name,
-            region: item.city.province as Region,
+            region: item.city.region as Region,
         },
         promoter: {
             id: item.promoter.id,

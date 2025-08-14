@@ -1,5 +1,8 @@
 <template>
-    <div class="-mx-8 -mb-24 -mt-6 md:border-l md:border-t md:border-b border-gray-300 grid md:grid-cols-[25%_75%] lg:grid-cols-[20%_80%] items-stretch">
+    <div 
+        class="-mx-8 -mb-24 -mt-6 md:border-l md:border-t md:border-b border-gray-300 grid items-stretch"
+        :class="showDetail ? 'grid-cols-[20%_40%_40%]' : 'md:grid-cols-[25%_75%] lg:grid-cols-[20%_80%]'"
+    >
         <form class="hidden md:block md:border-r border-gray-300 float-left p-4">
             <div class="flex justify-between items-center">
                 <h3 class="text-lg font-semibold">
@@ -84,7 +87,10 @@
                 </div>
             </div>
 
-            <div class="mt-2 p-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+            <div 
+                class="mt-2 p-8 grid gap-6 items-stretch"
+                :class="showDetail ? 'grid-cols-1' : 'sm:grid-cols-2 lg:grid-cols-3'"
+            >
                 <template v-if="loading">
                     <Skeleton
                         v-for="i in 12"
@@ -99,10 +105,23 @@
                         v-for="estate in estates"
                         :key="estate.id"
                         :estate="estate"
+                        @click="handleShowDetail(estate)"
                     />
                 </template>
             </div>
+        </section>
 
+        <section class="mt-0 pt-16 px-8 border-l border-gray-300 relative">
+            <i 
+                class="pi pi-times text-base absolute top-6 right-8 cursor-pointer hover:text-primary"
+                title="Fermer"
+                @click="handleCloseDetail" 
+            />
+
+            <DetailEstateSection
+                :showDetail="showDetail" 
+                :estate="selectedEstate"
+            />
         </section>
     </div>
 </template>
@@ -110,6 +129,7 @@
 <script lang="ts" setup>
 import { ref, onMounted, reactive } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { Estate } from '../lib/types';
 
 import Skeleton from 'primevue/skeleton';
 import Button from 'primevue/button';
@@ -120,6 +140,7 @@ import Popover from 'primevue/popover';
 import Dialog from 'primevue/dialog';
 import CardEstate from '../components/ui/CardEstate.vue';
 import FilterEstateForm from '../components/ui/FilterEstateForm.vue';
+import DetailEstateSection from '../components/ui/DetailEstateSection.vue';
 
 import { useEstate } from '../composables/useEstate';
 
@@ -127,7 +148,9 @@ const { getAndFilterEstate, estates, loading } = useEstate();
 
 const { t, locale } = useI18n();
 const sortPop = ref();
+const selectedEstate = ref<Estate>(null);
 const filterDialog = ref(false);
+const showDetail = ref(false);
 
 const toggleSort = (event) => {
     sortPop.value.toggle(event);
@@ -135,7 +158,17 @@ const toggleSort = (event) => {
 
 const formData = reactive({
     lang: locale.value,
-})
+});
+
+const handleShowDetail = (estate: Estate) => {
+    selectedEstate.value = estate;
+    showDetail.value = true;
+}
+
+const handleCloseDetail = () => {
+    showDetail.value = false;
+    selectedEstate.value = null;
+}
 
 onMounted( async() => {
     formData.lang = locale.value;

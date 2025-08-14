@@ -8,10 +8,10 @@
 
         <div class="absolute bottom-2 left-2 right-2 flex justify-between items-center bg-white p-4 rounded">
             <div>
-                <p class="text-base font-medium">
+                <p class="text-base font-bold">
                     {{ props.estate.title }}
                 </p>
-                <p>
+                <p class="mt-1 w-44 md:w-28 xl:w-40 truncate">
                     <i class="pi pi-map-marker mr-2"/>
                     <span>
                         {{ props.estate.city.name }}, {{ props.estate.city.region }}

@@ -51,9 +51,9 @@ class EstateResource extends JsonResource
             'title' => $this->title,
             'description' => $this->description,
             'category' => $this->category,
-            'field' => $this->type_type === 'fields' ? $typeData : null,
-            'house' => $this->type_type === 'houses' ? $typeData : null,
-            'apartment' => $this->type_type === 'apartments' ? $typeData : null,
+            'field' => $this->type_type === 'App\Models\Field' ? $typeData : null,
+            'house' => $this->type_type === 'App\Models\House' ? $typeData : null,
+            'apartment' => $this->type_type === 'App\Models\Apartment' ? $typeData : null,
             'sell_price' => $this->sell_price,
             'rent_price' => $this->rent_price,
             'area' => $this->area,
@@ -63,7 +63,7 @@ class EstateResource extends JsonResource
             'city' => $this->city ? [
                 'id' => $this->city->id,
                 'name' => $this->city->name,
-                'province' => $this->city->province,
+                'region' => $this->city->region,
             ] : null,
             'promoter' => $this->promoter ? [
                 'id' => $this->promoter->id,
