@@ -111,7 +111,10 @@
             </div>
         </section>
 
-        <section class="mt-0 pt-16 px-8 border-l border-gray-300 relative">
+        <section 
+            class="mt-0 pt-16 px-8 border-l border-gray-300 relative"
+            :class="showDetail ? '' : 'hidden'"
+        >
             <i 
                 class="pi pi-times text-base absolute top-6 right-8 cursor-pointer hover:text-primary"
                 title="Fermer"

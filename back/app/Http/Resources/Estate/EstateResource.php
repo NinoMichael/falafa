@@ -76,7 +76,7 @@ class EstateResource extends JsonResource
             'status' => $this->status,
             'cover_image' => $this->cover_image,
             'water' => $this->water,
-            'electricity' => $this->electricity,
+            'electricity' => $this->eletricity,
             'views_count' => $this->views_count,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,

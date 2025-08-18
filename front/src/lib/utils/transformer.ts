@@ -9,7 +9,7 @@ export const transformEstate = (item: any): Estate => {
         title: item.title,
         description: item.description,
         category: item.category as CategoryLocation,
-        field: item.type_type === 'fields' ? {
+        field: item.field ? {
         id: typeData.id,
         type: typeData.type as TypeField,
         is_fenced: typeData.is_fenced,
@@ -17,7 +17,7 @@ export const transformEstate = (item: any): Estate => {
         created_at: typeData.created_at,
         updated_at: typeData.updated_at,
     } : undefined,
-    house: item.type_type === 'houses' ? {
+    house: item.house ? {
         id: typeData.id,
         type: typeData.type as TypeHouse,
         rooms: typeData.rooms || 0,
@@ -29,7 +29,7 @@ export const transformEstate = (item: any): Estate => {
         floor_count: typeData.floor_count || 0,
         is_furnished: typeData.furnished || false,
     } : undefined,
-    apartment: item.type_type === 'apartments' ? {
+    apartment: item.apartment ? {
         id: typeData.id,
         category: typeData.category as CategoryApartment,
         floor_number: typeData.floor_number || 0,

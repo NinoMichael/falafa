@@ -1,5 +1,5 @@
 <template>
-    <div :class="showDetail ? '' : 'hidden'">
+    <div>
         <div class="grid grid-cols-3 gap-4 items-center">
             <div class="col-span-2">
                 <img 
@@ -74,7 +74,17 @@
                             />
                             <Chip
                                 v-if="props.estate?.field"
-                                :label="typeField[props.estate?.field?.type]"
+                                :label="typeField[props.estate?.field.type]"
+                                class="!bg-primary !text-white !text-xs"
+                            />
+                            <Chip
+                                v-if="props.estate?.field && props.estate?.field?.is_fenced"
+                                label="Cloturé"
+                                class="!bg-primary !text-white !text-xs"
+                            />
+                            <Chip
+                                v-if="props.estate?.field && props.estate?.field?.road_access"
+                                label="Accès route"
                                 class="!bg-primary !text-white !text-xs"
                             />
                             <Chip
@@ -86,6 +96,18 @@
                                 v-if="props.estate?.electricity" 
                                 label="Électricité"
                                 class="!bg-primary !text-white !text-xs"
+                            />
+                        </div>
+                    </TabPanel>
+                    <TabPanel value="review">
+                        <div>
+                            <p class="mt-10 text-center text-black/40">
+                                Aucun avis laissé pour le moment
+                            </p>
+
+                            <Button
+                                label="Laisser un avis" 
+                                class="!flex !justify-center !items-center !mx-auto !mt-8 !bg-primary !px-8"
                             />
                         </div>
                     </TabPanel>
@@ -105,6 +127,7 @@ import Tab from 'primevue/tab';
 import TabPanels from 'primevue/tabpanels';
 import TabPanel from 'primevue/tabpanel';
 import Chip from 'primevue/chip';
+import Button from 'primevue/button';
 
 import propertyImage from '../../assets/images/example-property.jpg';
 
